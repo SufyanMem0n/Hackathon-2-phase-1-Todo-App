@@ -31,7 +31,11 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **Spec-Driven Development**: Does this feature originate from a clear specification?
+- [ ] **Deterministic & Verifiable**: Are the outcomes predictable and testable?
+- [ ] **Incremental Evolution**: Does this change extend prior phases without breakage?
+- [ ] **AI-Native Discipline**: Are AI components observable, auditable, and versioned?
+- [ ] **Production-Grade Mindset**: Does the design follow clean architecture and separation of concerns?
 
 ## Project Structure
 

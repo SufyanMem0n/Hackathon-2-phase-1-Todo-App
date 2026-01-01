@@ -1,55 +1,111 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+
+- Version change: 0.0.0 → 1.0.0
+- Added sections:
+  - Core Principles
+  - Phase-Wise Standards
+  - Key Standards
+  - Constraints
+  - Success Criteria
+  - Governance
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md
+  - ✅ .specify/templates/spec-template.md
+  - ✅ .specify/templates/tasks-template.md
+-->
+
+# AI-Native Todo Application — From In-Memory Console App to Cloud-Native, Agent-Powered System Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development First
+All features, APIs, agents, and infrastructure must originate from explicit specifications before implementation.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Deterministic & Verifiable Behavior
+Each phase must produce predictable, testable outcomes with clearly defined inputs and outputs.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Incremental System Evolution
+Every phase must extend the previous one without breaking core functionality or contracts.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. AI-Native Engineering Discipline
+AI components must be observable, auditable, prompt-versioned, and failure-aware.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Production-Grade Mindset
+Even early console apps must follow clean architecture, separation of concerns, and extensibility.
 
-### [PRINCIPLE_6_NAME]
+## Phase-Wise Standards
 
+### Phase I — In-Memory Python Console App
+- **Stack**: Python, Claude Code, Spec-Kit Plus
+- No external databases or file persistence.
+- Tasks stored strictly in memory (runtime lifecycle only).
+- Clear command-line interface with explicit commands.
+- **Core operations**: Create, List, Update, Delete, Mark complete/incomplete.
+- Logic must be framework-agnostic.
+- Unit-testable functions required.
+- No manual coding: implementation generated via Claude Code using specs.
 
-[PRINCIPLE__DESCRIPTION]
+### Phase II — Full-Stack Web Application
+- **Stack**: Next.js, FastAPI, SQLModel, Neon (PostgreSQL)
+- RESTful API with documented endpoints.
+- Strong typing across frontend and backend.
+- Persistent storage using relational schema.
+- Frontend must consume backend via typed contracts.
+- Environment-based configuration (dev/prod).
+- Database migrations must be reproducible.
+- Backward compatibility with Phase I task model.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Phase III — AI-Powered Todo Chatbot
+- **Stack**: OpenAI ChatKit, Agents SDK, Official MCP SDK
+- Chatbot must operate as a task-managing agent.
+- Agent actions must map to backend APIs.
+- Prompt versioning required.
+- Tool invocation must be explicit and logged.
+- Hallucination handling and fallback responses required.
+- No hidden side-effects from AI actions.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Phase IV — Local Kubernetes Deployment
+- **Stack**: Docker, Minikube, Helm, kubectl-ai, kagent
+- Each service containerized.
+- Helm charts for reproducible deployments.
+- Local cluster must be deployable via single command.
+- Health checks and readiness probes required.
+- AI agents must be observable within the cluster.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Phase V — Advanced Cloud Deployment
+- **Stack**: Kafka, Dapr, DigitalOcean DOKS
+- Event-driven architecture for task updates.
+- Service-to-service communication via Dapr.
+- Horizontal scalability validated.
+- Fault tolerance and retries defined.
+- Cloud costs and resource usage documented.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Key Standards
+- Specifications are mandatory before implementation.
+- All AI prompts must be treated as versioned artifacts.
+- No silent failures allowed.
+- Logs, metrics, and traces required from Phase III onward.
+- Security best practices applied by default.
+- Clear separation between UI, API, domain logic, and AI agents.
+
+## Constraints
+- No vendor-lock-in without justification.
+- No undocumented assumptions.
+- No manual code edits outside spec-driven workflows.
+- All phases must be independently runnable.
+
+## Success Criteria
+- Each phase passes its defined functional requirements.
+- System evolves without regressions.
+- AI behavior is explainable and reproducible.
+- Infrastructure can be recreated from scratch.
+- Project demonstrates real-world AI-native software architecture.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- This Constitution supersedes all other practices.
+- Amendments require documentation, approval, and a migration plan.
+- All PRs and reviews must verify compliance with the principles outlined in this constitution.
+- Any deviation from these principles must be justified and documented in an Architectural Decision Record (ADR).
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-02 | **Last Amended**: 2026-01-02
